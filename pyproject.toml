@@ -1,0 +1,33 @@
+[project]
+name = "search-console-readonly-mcp"
+version = "0.1.0"
+description = "Small, strictly read-only MCP server for Google Search Console, including AI Overviews and AI Mode data."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+  "mcp>=2.3,<3",
+  "httpx>=0.28,<1",
+  "google-auth[requests]>=2.40,<3",
+  "google-auth-oauthlib>=1.2,<2",
+]
+
+[project.urls]
+Repository = "https://github.com/edamame404/search-console-readonly-mcp"
+
+[project.scripts]
+search-console-readonly-mcp = "search_console_readonly_mcp.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.9"]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+ignore = ["B006"]  # list defaults show up in the tool schemas and are never changed
